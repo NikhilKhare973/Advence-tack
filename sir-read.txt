@@ -1,0 +1,9 @@
+
+Redis (Cache)         RAM (Memory)   Extremely Fast    Temporary (Usually has an expiration time)
+
+
+Connecting to Gmail or SendGrid to send a real email.
+
+Taking a giant 10MB image and compressing it to 1MB.
+
+Generating a 50-page PDF invoice.

@@ -1,0 +1,45 @@
+start--
+
+npm run start:dev
+
+
+caching -- 
+
+async createUser(createUserData: CreateUserDto) {
+    // 1. Save ONLY the fields that exist in schema.prisma to the database
+    const user = await this.prisma.user.create({
+      data: {
+        name: createUserData.name,   // Use your DTO here instead of hardcoding!
+        email: createUserData.email,
+      }
+    });
+
+    // 2. Create the message you want to store in Redis later
+    const cacheMessage = "Welcome to the application!, this message show in computer caching redis in RAM memory";
+
+    // 3. Return both the new database user AND your cache message
+    return {
+      user: user,
+      redisPayload: cacheMessage
+    };
+  }
+
+
+  Generate a Module: nest g module Queue
+  Generate a Controller: nest g controller Queue
+  Generate a Service: nest g service Queue
+
+
+
+  API called
+Job added to queue
+Job ID is: 7
+Job started
+User data: { email: 'Nikhil@queue1.com', message: 'Welcome!' }
+Welcome email sent
+API called
+Job added to queue
+Job ID is: 8
+Job started
+User data: { email: 'Nikhil@queue1.com', message: 'Welcome!' }
+Welcome email sent
